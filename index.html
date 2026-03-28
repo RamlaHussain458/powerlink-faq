@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+    <title>PowerLink — Help & Support</title>
+    <style>
+        :root {
+            --primary: #226487;
+            --primary-light: #C7E7FF;
+            --on-primary: #ffffff;
+            --surface: #F2F7FB;
+            --card: #EDF3F9;
+            --text: #181C20;
+            --text-secondary: #41484D;
+            --border: #C1C7CE;
+            --radius: 14px;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary: #92CEF6;
+                --primary-light: #004C6C;
+                --on-primary: #00344C;
+                --surface: #101417;
+                --card: #1C2024;
+                --text: #DFE3E7;
+                --text-secondary: #C1C7CE;
+                --border: #41484D;
+            }
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: var(--surface);
+            color: var(--text);
+            padding-bottom: 48px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary);
+            color: var(--on-primary);
+            padding: 32px 20px 48px;
+            text-align: center;
+        }
+        .header h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+        .header p  { font-size: 14px; opacity: 0.85; }
+
+        /* Search bar */
+        .search-wrap {
+            padding: 0 16px;
+            margin-top: -24px;
+            margin-bottom: 20px;
+        }
+        .search-wrap input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: var(--radius);
+            border: 1.5px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            font-size: 15px;
+            outline: none;
+        }
+        .search-wrap input:focus { border-color: var(--primary); }
+
+        /* Section label */
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--primary);
+            padding: 0 20px 8px;
+        }
+
+        /* FAQ accordion */
+        .faq-list { padding: 0 16px; margin-bottom: 24px; }
+        .faq-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            padding: 16px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .faq-question span.arrow {
+            font-size: 18px;
+            color: var(--primary);
+            transition: transform 0.2s;
+            flex-shrink: 0;
+        }
+        .faq-answer {
+            display: none;
+            padding: 0 16px 16px;
+            font-size: 14px;
+            line-height: 1.65;
+            color: var(--text-secondary);
+        }
+        .faq-card.open .faq-answer  { display: block; }
+        .faq-card.open .arrow       { transform: rotate(180deg); }
+
+        /* Contact card */
+        .contact-card {
+            margin: 0 16px;
+            background: var(--primary-light);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+        }
+        .contact-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--primary);
+        }
+        .contact-card p  { font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; }
+        .contact-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Hidden by search */
+        .faq-card.hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>⚡ Help & Support</h1>
+    <p>Find answers to common questions about PowerLink</p>
+</div>
+
+<div class="search-wrap">
+    <input type="search" id="searchInput" placeholder="Search help topics…" oninput="filterFAQ()"/>
+</div>
+
+<!-- BOOKINGS -->
+<div class="section-label" id="label-bookings">Bookings</div>
+<div class="faq-list" id="list-bookings">
+
+    <div class="faq-card" data-q="how do i make a booking">
+        <button class="faq-question" onclick="toggle(this)">
+            How do I make a booking?
+            <span class="arrow">▾</span>
+        </button>
+        <div class="faq-answer">
+            Browse providers from the home screen or the map. Tap a provider to view their equipment, then tap <strong>Add to Cart</strong>. Select your rental dates using the date picker, then proceed to checkout to pay securely via PayHere.
+        </div>
+    </div>
+
+    <div class="faq-card" data-q="how do i cancel a booking">
+        <button class="faq-question" onclick="toggle(this)">
+            Can I cancel a booking?
+            <span class="arrow">▾</span>
+        </button>
+        <div class="faq-answer">
+            Go to <strong>My Bookings</strong> from the home screen or drawer. Find the booking you want to cancel and tap <strong>Cancel</strong>. Note that cancellation policies vary by provider — check the provider's terms before booking.
+        </div>
+    </div>
+
+    <div class="faq-card" data-q="booking confirmed what happens next">
+        <button class="faq-question" onclick="toggle(this)">
+            My booking is confirmed — what happens next?
+            <span class="arrow">▾</span>
+        </button>
+        <div class="faq-answer">
+            Once your payment goes through, the booking status changes to <strong>Confirmed</strong> and the provider is notified immediately. The provider will arrange delivery of the equipment to your shipping address before your rental start date.
+        </div>
+    </div>
+
+    <div class="faq-card" data-q="what does delivered status mean">
+        <button class="faq-question" onclick="toggle(this)">
+            What does "Delivered" status mean?
+            <span class="arrow">▾</span>
+        </button>
+        <div class="faq-answer">
+            The provider has marked the equipment as dispatched and on its way to you. If you haven't received it within a reasonable time, contact the provider directly or reach out to PowerLink support.
+        </div>
+    </div>
+
+</div>
+
+<!-- PAYMENTS -->
+<div class="section-label" id="label-payments">Payments</div>
+<div class="faq-list" id="list-payments">
+
+    <div class="faq-card" data-q="how does payment work payhere">
+        <button class="faq-question" onclick="toggle(this)">
+            How does payment work?
+            <span class="arrow">▾</span>
+        </button>
+        <div class="faq-answer">
+            PowerLink uses <strong>PayHere</strong>, Sri Lanka's leading payment gateway. You can pay using Visa, Mastercard, or any major debit/credit card. Your card details are handled entirely by PayHere — PowerLink never stores your payment information.
+        </div>
+    </div>
+
+    <div class="faq-card" data-q="delivery charge fee when is it applied">
+        <button class="faq-question" onclick="toggle(this)">
+            When is a delivery charge applied?
+            <span class="arrow">▾</span>
+        </button>
+        <div class="faq-answer">
+            A flat delivery fee of <strong>Rs. 350</strong> is added when your order subtotal is below Rs. 2,000. Orders above Rs. 2,000 get free delivery. The total is always shown clearly on the checkout screen before you pay.
+        </div>
+    </div>
+
+    <div class="faq-card" data-q="refund policy payment failed">
+        <button class="faq-question" onclick="toggle(this)">
+            What if my payment fails?
+            <span class="arrow">▾</span>
+        </button>
+        <div class="faq-answer">
+            If your payment fails, no booking is created and no money is charged. You can try again immediately. If your card was debited but the app shows a failure, contact your bank first — then reach out to PowerLink support with your order details.
+        </div>
+    </div>
+
+</div>
+
+<!-- PROVIDERS -->
+<div class="section-label" id="label-providers">For Providers</div>
+<div class="faq-list" id="list-providers">
+
+    <div class="faq-card" data-q="how do i register as a provider">
+        <button class="faq-question" onclick="toggle(this)">
+            How do I register as a provider?
+            <span class="arrow">▾</span>
+        </button>
+        <div class="faq-answer">
+            On the registration screen, select <strong>Provider</strong> as your role and fill in your business name. After registering, your account will be in <strong>Pending</strong> status while PowerLink reviews your application. You'll be notified once approved.
+        </div>
+    </div>
+
+    <div class="faq-card" data-q="how long does approval take provider">
+        <button class="faq-question" onclick="toggle(this)">
+            How long does provider approval take?
+            <span class="arrow">▾</span>
+        </button>
+        <div class="faq-answer">
+            Most applications are reviewed within 24–48 hours. You'll receive a push notification as soon as your account is approved or if further information is needed.
+        </div>
+    </div>
+
+    <div class="faq-card" data-q="how do i add equipment listing">
+        <button class="faq-question" onclick="toggle(this)">
+            How do I add my equipment?
+            <span class="arrow">▾</span>
+        </button>
+        <div class="faq-answer">
+            Once approved, go to your <strong>Provider Dashboard → My Equipment → + Add</strong>. Fill in the equipment name, category, description, daily price, and upload a photo. Your listing goes live immediately and is visible to users searching in your area.
+        </div>
+    </div>
+
+    <div class="faq-card" data-q="mark as delivered booking provider">
+        <button class="faq-question" onclick="toggle(this)">
+            How do I mark a booking as delivered?
+            <span class="arrow">▾</span>
+        </button>
+        <div class="faq-answer">
+            In your <strong>Bookings</strong> tab, find the confirmed booking and tap <strong>Mark as Delivered</strong>. This notifies the user that their equipment is on the way. Only do this once you have actually dispatched the equipment.
+        </div>
+    </div>
+
+</div>
+
+<!-- ACCOUNT -->
+<div class="section-label" id="label-account">Account</div>
+<div class="faq-list" id="list-account">
+
+    <div class="faq-card" data-q="forgot password reset">
+        <button class="faq-question" onclick="toggle(this)">
+            I forgot my password — how do I reset it?
+            <span class="arrow">▾</span>
+        </button>
+        <div class="faq-answer">
+            On the login screen, tap <strong>Forgot Password?</strong> and enter your email address. You'll receive a password reset link from Firebase. Check your spam folder if it doesn't arrive within a few minutes.
+        </div>
+    </div>
+
+    <div class="faq-card" data-q="change password settings">
+        <button class="faq-question" onclick="toggle(this)">
+            How do I change my password?
+            <span class="arrow">▾</span>
+        </button>
+        <div class="faq-answer">
+            Go to <strong>Settings → Change Password</strong>. Enter your current password and your new password twice to confirm. The change takes effect immediately.
+        </div>
+    </div>
+
+    <div class="faq-card" data-q="delete account data">
+        <button class="faq-question" onclick="toggle(this)">
+            How do I delete my account?
+            <span class="arrow">▾</span>
+        </button>
+        <div class="faq-answer">
+            Go to <strong>Settings → Delete Account</strong>. You'll be asked to confirm. Once deleted, your account and all associated data are permanently removed. This action cannot be undone.
+        </div>
+    </div>
+
+</div>
+
+<!-- Contact -->
+<div class="contact-card">
+    <h3>Still need help?</h3>
+    <p>Can't find what you're looking for? Our support team is here to help.</p>
+    <a class="contact-btn" href="mailto:support@powerlink.lk">Email Support</a>
+</div>
+
+<script>
+    function toggle(btn) {
+        btn.closest('.faq-card').classList.toggle('open');
+    }
+
+    function filterFAQ() {
+        const q = document.getElementById('searchInput').value.toLowerCase().trim();
+        const cards = document.querySelectorAll('.faq-card');
+        const labels = {
+            'bookings':  document.getElementById('label-bookings'),
+            'payments':  document.getElementById('label-payments'),
+            'providers': document.getElementById('label-providers'),
+            'account':   document.getElementById('label-account'),
+        };
+        const lists  = {
+            'bookings':  document.getElementById('list-bookings'),
+            'payments':  document.getElementById('list-payments'),
+            'providers': document.getElementById('list-providers'),
+            'account':   document.getElementById('list-account'),
+        };
+
+        cards.forEach(card => {
+            const text = (card.dataset.q || '') + ' ' +
+                         card.querySelector('.faq-question').textContent.toLowerCase() + ' ' +
+                         card.querySelector('.faq-answer').textContent.toLowerCase();
+            card.classList.toggle('hidden', q.length > 0 && !text.includes(q));
+        });
+
+        // Hide section label if all its cards are hidden
+        Object.keys(labels).forEach(key => {
+            const list   = lists[key];
+            const visible = list.querySelectorAll('.faq-card:not(.hidden)').length;
+            labels[key].style.display = visible === 0 ? 'none' : '';
+            list.style.display        = visible === 0 ? 'none' : '';
+        });
+    }
+</script>
+
+</body>
+</html>
